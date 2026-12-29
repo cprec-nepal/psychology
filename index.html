@@ -5,19 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TU MA Psychology Entrance Prep — Syllabus, Notes, Mocks & Flashcards</title>
 <meta name="description" content="Unofficial TU MA Psychology entrance prep: searchable syllabus mapped to the bachelor's-level curriculum, revision notes, topic practice, timed mocks and flashcards.">
-<meta name="theme-color" content="#3f4fbf">
+<meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('mapsych-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header>
-  <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="38" height="38"><span>MA Psych Prep<small>TU Entrance · Psychology</small></span></a>
+  <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="40" height="40"><span>MA Psych Prep<small>TU Entrance · Psychology</small></span></a>
   <nav aria-label="Main">
-    <a href="#home">Home</a><a href="#syllabus">Syllabus</a><a href="#notes">Notes</a><a href="#practice">Practice</a><a href="#mock">Mock tests</a><a href="#cards">Flashcards</a><a href="#plan">Plan</a>
+    <a href="#home">🏠 Home</a><a href="#syllabus">📚 Syllabus</a><a href="#notes">📝 Notes</a><a href="#practice">🎯 Practice</a><a href="#mock">⏱️ Mocks</a><a href="#cards">🃏 Cards</a><a href="#plan">🗓️ Plan</a>
   </nav>
+  <button id="themeBtn" class="iconbtn" type="button" aria-label="Toggle dark / light theme" title="Toggle theme">🌙</button>
 </header>
 <main id="app" tabindex="-1"></main>
 <footer>
@@ -25,7 +28,14 @@
   Unofficial study aid, not affiliated with Tribhuvan University. The entrance exam is 50 MCQs (100 marks, 60 minutes, 40% to pass) based on the bachelor's-level syllabus of the subject — always confirm dates and notices on the
   <a href="https://entrance.tufohss.edu.np/" target="_blank" rel="noopener">official TU entrance portal</a>.
   Questions here are original practice items, not TU past papers. Progress is saved only in this browser.
+  <div class="kbd-hint">Shortcuts: <kbd>1–7</kbd> jump between tabs · <kbd>/</kbd> search · <kbd>A–D</kbd> answer · <kbd>Space</kbd> flip card · <kbd>↑ ↓</kbd> scroll</div>
 </footer>
+<nav class="tabbar" aria-label="Quick">
+  <a href="#home"><span>🏠</span>Home</a><a href="#syllabus"><span>📚</span>Syllabus</a><a href="#practice"><span>🎯</span>Practice</a><a href="#mock"><span>⏱️</span>Mocks</a><a href="#cards"><span>🃏</span>Cards</a>
+</nav>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="confetti" aria-hidden="true"></div>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
