@@ -20,7 +20,7 @@ function home(){
   <div class="grid"><div class="card"><div class="big">${Math.max(0,days('2027-01-15'))}</div>days to 1 Magh. The exam is in the first week of Magh; check your admit card.</div>
   <div class="card"><div class="big">${n}/${QUESTIONS.length}</div>questions attempted</div>
   <div class="card"><div class="big">${n?Math.round(100*c/n):0}%</div>latest-answer accuracy</div></div>
-  <div class="card"><b>Exam:</b> 50 MCQs · 100 marks · 60 minutes · 40% to pass<p><a class="btn primary" href="#mock">Take a mock test</a> <a class="btn" href="#practice">Practise by topic</a></p></div>
+  <div class="card"><b>Exam:</b> 50 MCQs · 100 marks · 60 minutes · 40% to pass<p><a class="btn primary" href="#mock">Take a mock test</a> <a class="btn" href="#syllabus">Browse the syllabus</a> <a class="btn" href="#practice">Practise by topic</a></p></div>
   <div class="card"><h3>Your topics</h3><div class="scroll"><table><tr><th>Topic</th><th>Tried</th><th>Accuracy</th></tr>${weak.map(w=>`<tr><td>${w.t}</td><td>${w.n}</td><td>${w.p===null?'—':w.p+'%'}</td></tr>`).join('')}</table></div></div>
   ${S.scores.length?`<div class="card"><h3>Mock history</h3>${S.scores.slice(-8).reverse().map(s=>`<div>Mock ${s.m}: <b>${s.s}/100</b> <span class="mute">${esc(s.d)}</span></div>`).join('')}</div>`:''}
   <button id="reset">Reset my progress</button>`;
@@ -95,13 +95,46 @@ function cards(topic='All topics'){
   };show();
 }
 
+function syllabus(){
+  const total=SYLLABUS.reduce((a,u)=>a+u.items.length,0);
+  const stats=u=>{const qs=QUESTIONS.filter(q=>q.topic===u.topic),seen=qs.filter(q=>q.id in S.seen);
+    return{n:qs.length,p:seen.length?Math.round(100*seen.filter(q=>S.seen[q.id]).length/seen.length):null,tried:seen.length}};
+  const mark=(t,q)=>{const i=t.toLowerCase().indexOf(q);return q&&i>=0?esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length)):esc(t)};
+  const card=(u,q='')=>{const st=stats(u);return `<article class="card unit" data-search="${esc((u.unit+' '+u.topic+' '+u.focus+' '+u.items.join(' ')+' '+u.keys.join(' ')).toLowerCase())}">
+    <div class="row unit-head"><div><span class="chip">${esc(u.topic)}</span><h3>${mark(u.unit,q)}</h3><p class="mute">${mark(u.focus,q)}</p></div>
+    <div class="unit-stat"><b>${st.n}</b><span>practice Qs</span>${st.p===null?'<span class="mute">not started</span>':`<span>${st.p}% accuracy</span><span class="bar"><i style="width:${st.p}%"></i></span>`}</div></div>
+    <ul class="topics">${u.items.map(x=>`<li>${mark(x,q)}</li>`).join('')}</ul>
+    <div class="row unit-foot"><span class="keys">⚑ Must-know: ${u.keys.map(k=>mark(k,q)).join(' · ')}</span>
+    <span class="unit-actions"><a class="btn" href="#notes">Read notes</a> <a class="btn primary" href="#practice">Practise topic</a></span></div></article>`};
+  const render=(q='',chip='All units')=>{
+    const list=SYLLABUS.filter(u=>(chip==='All units'||u.topic===chip)&&(!q||(u.unit+' '+u.topic+' '+u.focus+' '+u.items.join(' ')+' '+u.keys.join(' ')).toLowerCase().includes(q)));
+    app.querySelector('#results').innerHTML=list.length?list.map(u=>card(u,q)).join(''):
+      `<div class="card empty"><h3>No syllabus match for “${esc(q)}”</h3><p class="mute">Try a theorist (Erikson, Skinner), a concept (validity, Gestalt) or a shorter word.</p><button class="primary" id="clear2">Clear search</button></div>`;
+    app.querySelector('#count').textContent=list.length===SYLLABUS.length?`${SYLLABUS.length} units · ${total} subtopics · ${QUESTIONS.length} linked practice questions`:`${list.length} of ${SYLLABUS.length} units match`;
+    const c=app.querySelector('#clear2');if(c)c.onclick=()=>{app.querySelector('#sq').value='';render()};
+  };
+  app.innerHTML=`<div class="hero"><span class="chip light">TU MA Psychology Entrance</span><h1>Syllabus</h1>
+  <p>The official exam is <b>50 MCQs · 100 marks · 60 minutes · 40% to pass</b>, set from the <b>bachelor's-level syllabus of psychology</b>. TU does not publish a separate unit-wise weightage, so the map below organises that bachelor's curriculum into ${SYLLABUS.length} study units and links each one to your notes and practice bank — question counts show <em>this site's</em> coverage, not an official blueprint.</p>
+  <p><a class="btn light" href="https://entrance.tufohss.edu.np/" target="_blank" rel="noopener">Official TU application portal ↗</a> <a class="btn light" href="#notes">Jump to notes</a></p></div>
+  <div class="card searchbox"><label for="sq"><b>Search the syllabus</b></label>
+  <div class="searchrow"><input type="search" id="sq" placeholder="Search units, subtopics, theorists… e.g. Erikson, validity, conditioning" autocomplete="off"><button id="clear" hidden>Clear</button></div>
+  <div class="chips" role="group" aria-label="Filter by unit">${['All units',...SYLLABUS.map(u=>u.topic)].map((t,i)=>`<button class="chipbtn ${i?'':'on'}" data-chip="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <p class="mute" id="count" aria-live="polite"></p></div>
+  <div id="results"></div>`;
+  let q='',chip='All units';const inp=app.querySelector('#sq'),clr=app.querySelector('#clear');
+  inp.oninput=()=>{q=inp.value.toLowerCase().trim();clr.hidden=!q;render(q,chip);inp.focus()};
+  clr.onclick=()=>{inp.value='';q='';clr.hidden=true;render(q,chip);inp.focus()};
+  on('.chipbtn',b=>{chip=b.dataset.chip;app.querySelectorAll('.chipbtn').forEach(x=>x.classList.toggle('on',x===b));render(q,chip)});
+  render();
+}
+
 function plan(){
   const P=[["23–27 Dec","Submit application; take Mock 1 cold"],["28–31 Dec","Foundations, biology, sensation and perception"],["1–3 Jan","Learning, memory, thinking, motivation, emotion"],["4–5 Jan","Intelligence, personality, development"],["6–8 Jan","Social and abnormal psychology"],["9–10 Jan","Research methods and statistics"],["11–12 Jan","Counselling and industrial-organisational"],["13 Jan","Mock 2 and review errors"],["14 Jan","Mock 3, confused pairs, admit card"]];
   app.innerHTML=`<h1>Study plan</h1>${P.map((p,i)=>`<label class="card" style="display:block"><input type="checkbox" data-i="${i}" ${S.plan[i]?'checked':''}> <b>${p[0]}</b>: ${p[1]}</label>`).join('')}`;
   app.querySelectorAll('[data-i]').forEach(c=>c.onchange=()=>{S.plan[c.dataset.i]=c.checked;save()});
 }
 
-const PAGES={home,notes,practice,mock,cards,plan};
+const PAGES={home,syllabus,notes,practice,mock,cards,plan};
 function route(){clearInterval(tick);const k=location.hash.slice(1)in PAGES?location.hash.slice(1):'home';
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k));PAGES[k]();scrollTo(0,0)}
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)route()});

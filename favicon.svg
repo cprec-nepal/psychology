@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t d">
+  <title id="t">MA Psych Prep logo</title>
+  <desc id="d">A white Greek letter Psi for psychology inside an indigo rounded square, over an open book.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset=".55" stop-color="#3f4fbf"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#g)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#s)"/>
+  <!-- open book -->
+  <path d="M96 356c52-24 104-24 160 6 56-30 108-30 160-6v62c-52-24-104-24-160 6-56-30-108-30-160-6z" fill="#fff" opacity=".92"/>
+  <path d="M256 362v62" stroke="#4f46e5" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+  <!-- Psi -->
+  <path d="M160 108v44c0 52 34 82 96 82s96-30 96-82v-44M256 138v196" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="256" cy="96" r="10" fill="#fbbf24"/>
+</svg>
